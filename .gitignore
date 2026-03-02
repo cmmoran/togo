@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!*.go
+!go.sum
+!go.mod
+!*.tmpl
+!samples/**/*
+!README.md
+!LICENSE
+!*/

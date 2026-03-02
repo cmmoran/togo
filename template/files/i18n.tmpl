@@ -1,0 +1,40 @@
+package {{ .Package }}
+
+import (
+	"encoding/json"
+
+	"github.com/nicksnyder/go-i18n/v2/i18n"
+	"golang.org/x/text/language"
+)
+
+// list of embedded template files.
+var files = []struct{
+	name string
+	data string
+} {
+	{{ range .Files -}}
+	{
+		name: {{ printf "%q" .Name }},
+		data: {{ .Base | camelize }},
+	},
+	{{- end }}
+}
+
+// Bundle exposes loaded translation messages.
+var Bundle = i18n.NewBundle(language.English)
+
+func init() {
+	Bundle.RegisterUnmarshalFunc("json", json.Unmarshal)
+	for _, file := range files {
+		Bundle.MustParseMessageFileBytes([]byte(file.data), file.name)
+	}
+}
+
+//
+// embedded template files.
+//
+
+{{ range .Files }}
+// {{ .Path }}
+var {{ .Base | camelize }} = `{{ .Data }}`
+{{ end }}
